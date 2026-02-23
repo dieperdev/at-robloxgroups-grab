@@ -262,12 +262,8 @@ class WgetArgs(object):
             wget_args.extend(['--warc-header', 'x-wget-at-project-item-name: '+item_name])
             wget_args.append('item-name://'+item_name)
             item_type, item_value = item_name.split(':', 1)
-            if item_type == 'group-meta':
-                wget_args.extend(['--warc-header', 'robloxgroups-api-group: '+item_value])
-                wget_args.append('https://groups.roblox.com/v1/groups/{}'.format(item_value))
-
-            elif item_type == 'group-shout-authenticated':
-                wget_args.extend(['--warc-header', 'robloxgroups-api-group-shout-authenticated: '+item_value])
+            if item_type == 'group-meta-authenticated':
+                wget_args.extend(['--warc-header', 'robloxgroups-api-group-authenticated: '+item_value])
                 wget_args.append('https://groups.roblox.com/v1/groups/{}'.format(item_value))
 
                 if 'ROBLOXGROUPS_COOKIES' in os.environ:

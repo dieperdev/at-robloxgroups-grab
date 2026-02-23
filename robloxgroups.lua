@@ -81,7 +81,7 @@ find_item = function(url)
   local gid = string.match(url, "^https?://groups%.roblox%.com/v1/groups/([0-9]+)")
   if gid then
     return {
-      type = "group-meta",
+      type = "group-meta-authenticated",
       value = gid
     }
   end
@@ -145,7 +145,7 @@ allowed = function(url, parenturl)
   end
 
   if string.match(url, "^https?://[^/]*rbxcdn.com/") then
-    return item_type == "group-meta"
+    return item_type == "group-meta-authenticated"
   end
 
   if not string.match(url, "^https?://[^/]*roblox%.com")
@@ -312,7 +312,7 @@ wget.callbacks.get_urls = function(file, url, is_css, iri)
   local file_contents = read_file(file)
 
 
-  if item_type == "group-meta" then
+  if item_type == "group-meta-authenticated" then
     if string.match(url, "^https?://groups%.roblox%.com/v1/groups/([0-9]+)/?$") then
       if status_code ~= 400 then
         check("https://thumbnails.roblox.com/v1/groups/icons?groupIds=" ..
