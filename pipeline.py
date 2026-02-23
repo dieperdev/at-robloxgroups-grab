@@ -220,7 +220,7 @@ class WgetArgs(object):
             WGET_AT,
             '-U', USER_AGENT,
             '-nv',
-            '--no-cookies',
+            # '--no-cookies',
             '--host-lookups', 'dns',
             '--hosts-file', '/dev/null',
             '--resolvconf-file', '/dev/null',
@@ -265,6 +265,17 @@ class WgetArgs(object):
             if item_type == 'group-meta':
                 wget_args.extend(['--warc-header', 'robloxgroups-api-group: '+item_value])
                 wget_args.append('https://groups.roblox.com/v1/groups/{}'.format(item_value))
+
+            elif item_type == 'group-shout-authenticated':
+                wget_args.extend(['--warc-header', 'robloxgroups-api-group-shout-authenticated: '+item_value])
+                wget_args.append('https://groups.roblox.com/v1/groups/{}'.format(item_value))
+
+                if 'ROBLOXGROUPS_COOKIES' in os.environ:
+                    cookie = os.environ['ROBLOXGROUPS_COOKIES'].strip()
+                    if not cookie.startswith('Cookie: '):
+                        cookie = 'Cookie: ' + cookie
+                    print('Using header '+cookie)
+                    wget_args.extend(['--header', cookie])
 
             elif item_type == 'group-members-cursored':
                 group_id, cursor = item_value.split(':', 1)
